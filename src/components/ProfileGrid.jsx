@@ -79,8 +79,12 @@ export default function ProfileGrid({ searchQuery = '', activeArea = null }) {
         ) : (
           <>
             <div className="mt-4 grid grid-cols-1 gap-3.5 lg:grid-cols-2 lg:gap-5">
-              {visibleProfiles.map((profile) => (
-                <ProfileCard key={profile.id} profile={profile} />
+              {visibleProfiles.map((profile, idx) => (
+                <ProfileCard
+                  key={profile.id}
+                  profile={profile}
+                  priority={idx < 2}
+                />
               ))}
             </div>
 

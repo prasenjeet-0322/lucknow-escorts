@@ -12,14 +12,23 @@ export default function Navbar() {
           aria-label="Primary Navigation"
           className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6"
         >
-          <a href="#home" className="flex flex-col leading-tight">
-            <span className="text-base font-bold tracking-[0.14em] uppercase sm:text-lg">
-              LUCKNOW ESCORTS
-            </span>
-            <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#FFD7E8]">
-              <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-              <span>India • Lucknow</span>
-            </span>
+          <a href="/" className="flex items-center gap-2.5 leading-tight">
+            <img
+              src="/logo.svg"
+              alt="Lucknow Escorts Logo"
+              width="40"
+              height="40"
+              className="h-9 w-9 shrink-0 rounded-full shadow-sm sm:h-10 sm:w-10"
+            />
+            <div className="flex flex-col">
+              <span className="text-base font-bold tracking-[0.12em] uppercase sm:text-lg">
+                LUCKNOW ESCORTS
+              </span>
+              <span className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-[#FFD7E8] sm:text-[11px]">
+                <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>Trusted • Discreet • Lucknow</span>
+              </span>
+            </div>
           </a>
 
           <div className="flex items-center gap-4 sm:gap-6">

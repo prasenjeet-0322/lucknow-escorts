@@ -17,8 +17,8 @@ for (const file of files) {
 
   const beforeSize = statSync(inputPath).size;
   await sharp(inputPath)
-    .resize({ width: 1200, withoutEnlargement: true })
-    .webp({ quality: 80 })
+    .resize({ width: 600, withoutEnlargement: true })
+    .webp({ quality: 75 })
     .toFile(outputPath);
 
   const afterSize = statSync(outputPath).size;

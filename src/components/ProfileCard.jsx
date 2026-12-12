@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Heart, Phone, MessageCircle } from 'lucide-react';
 
-export default function ProfileCard({ profile }) {
+export default function ProfileCard({ profile, priority = false }) {
   const [liked, setLiked] = useState(false);
   const {
     headline,
@@ -24,7 +24,8 @@ export default function ProfileCard({ profile }) {
           alt={imageAlt}
           width="600"
           height="800"
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
           className="h-full min-h-[168px] w-full object-cover object-center"
         />
 

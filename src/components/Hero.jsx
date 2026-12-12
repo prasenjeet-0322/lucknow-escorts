@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   ChevronRight,
   Search,
@@ -19,6 +19,12 @@ export default function Hero({
   onNavigate,
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [loadVideos, setLoadVideos] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoadVideos(true), 150);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -168,19 +174,20 @@ export default function Hero({
                 Searching a Trusted Site in Lucknow
               </h1>
 
-              {/* Two Side-by-Side Live Videos */}
+              {/* Two Side-by-Side Live Videos (Instant Poster + Deferred Stream) */}
               <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-5">
                 <a
                   href="#profiles"
-                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-black shadow-sm"
+                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-[#FAF7F9] shadow-sm"
                 >
                   <video
-                    src="/videos/live-1.mp4"
+                    src={loadVideos ? '/videos/live-1.mp4' : undefined}
+                    poster="/images/64404764_001_1fd2.jpg.webp"
                     autoPlay
                     loop
                     muted
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     className="h-full w-full object-cover object-center"
                   />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:text-xs">
@@ -190,15 +197,16 @@ export default function Hero({
 
                 <a
                   href="#profiles"
-                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-black shadow-sm"
+                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#E9D5DF] bg-[#FAF7F9] shadow-sm"
                 >
                   <video
-                    src="/videos/live-2.mp4"
+                    src={loadVideos ? '/videos/live-2.mp4' : undefined}
+                    poster="/images/80788241_038_ce93.jpg.webp"
                     autoPlay
                     loop
                     muted
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     className="h-full w-full object-cover object-center"
                   />
                   <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:text-xs">
